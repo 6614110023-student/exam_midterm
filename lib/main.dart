@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import './screens/navigation.dart';
+import "./screens/navigation.dart";
 
 void main() {
   runApp(const MusicApp());
@@ -8,6 +8,10 @@ void main() {
 class MusicApp extends StatefulWidget {
   const MusicApp({super.key});
 
+  // A static helper to find the state from descendants
+  static _MusicAppState of(BuildContext context) =>
+      context.findAncestorStateOfType<_MusicAppState>()!;
+
   @override
   State<MusicApp> createState() => _MusicAppState();
 }
@@ -15,9 +19,9 @@ class MusicApp extends StatefulWidget {
 class _MusicAppState extends State<MusicApp> {
   ThemeMode _themeMode = ThemeMode.light;
 
-  void toggleTheme(bool isDark) {
+  void toggleTheme() {
     setState(() {
-      _themeMode = isDark ? ThemeMode.dark : ThemeMode.light;
+      _themeMode = _themeMode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light;
     });
   }
 
@@ -25,18 +29,11 @@ class _MusicAppState extends State<MusicApp> {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Music Pro',
-      theme: ThemeData.light(),
-      darkTheme: ThemeData.dark(),
+      theme: ThemeData(brightness: Brightness.light, primarySwatch: Colors.blue),
+      darkTheme: ThemeData(brightness: Brightness.dark, primarySwatch: Colors.blue),
       themeMode: _themeMode,
       onGenerateRoute: AppNavigator.generateRoute,
       initialRoute: AppNavigator.home,
-      // Pass the toggle function to the home screen via settings
-      builder: (context, child) {
-        return MediaQuery(
-          data: MediaQuery.of(context),
-          child: child!,
-        );
-      },
     );
   }
 }
